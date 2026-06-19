@@ -1,26 +1,196 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #05070B;
+  --foreground: #FFFFFF;
+
+  --primary: #D4D81F;
+  --primary-light: #E5F032;
+
+  --card: #121A24;
+  --border: #242C38;
+
+  --text: #FFFFFF;
+  --text-secondary: #C9CDD3;
+  --text-muted: #8A9099;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glow Text */
+
+.glow-text {
+  text-shadow:
+    0 0 10px rgba(212,216,31,.5),
+    0 0 20px rgba(212,216,31,.4),
+    0 0 40px rgba(212,216,31,.3);
+}
+
+/* Logo Animation */
+
+.logo-hover {
+  transition: all 0.4s ease;
+}
+
+.logo-hover:hover {
+  transform: scale(1.08);
+}
+
+/* Heading Animation */
+
+.heading-glow {
+  animation: glowText 3s ease-in-out infinite;
+}
+
+@keyframes glowText {
+  0%,100% {
+    text-shadow: 0 0 5px rgba(212,216,31,.2);
+  }
+
+  50% {
+    text-shadow:
+      0 0 10px rgba(212,216,31,.7),
+      0 0 25px rgba(212,216,31,.5);
+  }
+}
+
+/* Tagline Animation */
+
+.tagline-fade {
+  animation: taglinePulse 4s ease-in-out infinite;
+}
+
+@keyframes taglinePulse {
+  0%,100% {
+    opacity: .8;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Mobile Menu */
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn .3s ease forwards;
+}
+
+/* Services Snake Border */
+
+.snake-border {
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    transparent,
+    transparent,
+    #D4D81F,
+    transparent,
+    transparent
+  );
+
+  animation: snakeRotate 4s linear infinite;
+}
+
+@keyframes snakeRotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hero Stats */
+
+.hero-stat {
+  position: relative;
+  overflow: hidden;
+
+  background: #121A24;
+
+  border: 2px solid #242C38;
+
+  border-radius: 24px;
+
+  padding: 35px;
+
+  transition: all .4s ease;
+}
+
+.hero-stat::before {
+  content: "";
+
+  position: absolute;
+
+  top: -50%;
+  left: -120%;
+
+  width: 70px;
+  height: 220%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212,216,31,.9),
+    transparent
+  );
+
+  transform: rotate(25deg);
+
+  animation: snakeBorder 4s linear infinite;
+}
+
+.hero-stat:hover {
+  transform: translateY(-10px);
+
+  border-color: #D4D81F;
+
+  box-shadow: 0 0 35px rgba(212,216,31,.25);
+}
+
+.hero-stat h3 {
+  position: relative;
+  z-index: 2;
+
+  color: #D4D81F;
+
+  font-size: 2.5rem;
+  font-weight: 900;
+}
+
+.hero-stat p {
+  position: relative;
+  z-index: 2;
+
+  color: #C9CDD3;
+
+  margin-top: 10px;
+}
+
+@keyframes snakeBorder {
+  0% {
+    left: -120%;
+  }
+
+  100% {
+    left: 220%;
+  }
 }
