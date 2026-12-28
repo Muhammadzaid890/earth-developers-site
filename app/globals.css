@@ -12,3 +12,7 @@ body{background:var(--brand-bg);color:var(--brand-text);overflow-x:clip}
 .rise{animation:rise .5s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}}
 @media(prefers-reduced-motion:reduce){.rise{animation:none}}
+.marquee{animation:marquee 14s linear infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.glow{background-image:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--brand-primary) 22%,transparent),transparent 65%)}
+@media(prefers-reduced-motion:reduce){.marquee{animation:none}}

@@ -13,4 +13,4 @@ return <>
 <Image src="/logo.png" alt="" width={96} height={96}/>
 {nav.map(([l,h])=><a key={h} href={h} onClick={()=>setOpen(false)} className="font-display text-5xl uppercase hover:text-primary">{l}</a>)}
 </motion.nav>}</AnimatePresence>
-<button onClick={()=>setOpen(!open)} aria-expanded={open} className={`fixed right-5 top-5 z-50 h-16 w-16 rounded-full bg-primary text-sm font-bold text-bg transition ${past||open?"scale-100":"md:invisible md:scale-0"}`}>{open?"Close":"Menu"}</button></>}
+<button onClick={()=>setOpen(!open)} aria-expanded={open} className={`fixed right-5 top-5 z-50 h-12 w-12 text-xs md:h-16 md:w-16 md:text-sm rounded-full bg-primary text-sm font-bold text-bg transition ${past||open?"scale-100":"md:invisible md:scale-0"}`}>{open?"Close":"Menu"}</button></>}
