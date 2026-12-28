@@ -1,0 +1,14 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{--brand-primary:#c4c410;--brand-secondary:#f2f2ee;--brand-accent:#f1f146;--brand-bg:#03050a;--brand-surface:#10131a;--brand-text:#f2f2ee}
+html{scroll-behavior:smooth}
+body{background:var(--brand-bg);color:var(--brand-text);overflow-x:clip}
+:focus-visible{outline:2px solid var(--brand-accent);outline-offset:4px}
+@layer components{
+.wrap{@apply px-5 md:px-10}
+.title{@apply font-display uppercase leading-[.9] text-[clamp(3.5rem,11vw,11rem)]}
+.pill{@apply inline-block rounded-full bg-primary px-7 py-3 font-bold text-bg hover:bg-accent}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.rise{animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+@media(prefers-reduced-motion:reduce){.rise{animation:none}}

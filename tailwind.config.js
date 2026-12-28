@@ -1,0 +1,3 @@
+module.exports={content:["./app/**/*.jsx","./components/**/*.jsx"],theme:{extend:{
+colors:{primary:"color-mix(in srgb, var(--brand-primary) calc(<alpha-value> * 100%), transparent)",secondary:"color-mix(in srgb, var(--brand-secondary) calc(<alpha-value> * 100%), transparent)",accent:"color-mix(in srgb, var(--brand-accent) calc(<alpha-value> * 100%), transparent)",bg:"color-mix(in srgb, var(--brand-bg) calc(<alpha-value> * 100%), transparent)",surface:"color-mix(in srgb, var(--brand-surface) calc(<alpha-value> * 100%), transparent)",ink:"color-mix(in srgb, var(--brand-text) calc(<alpha-value> * 100%), transparent)"},
+fontFamily:{display:["var(--font-display)","Impact","sans-serif"],sans:["var(--font-body)","sans-serif"]}}}}

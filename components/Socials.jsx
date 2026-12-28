@@ -1,0 +1,4 @@
+import {siFacebook,siGmail,siGoogle,siInstagram,siWhatsapp} from "simple-icons";
+import {site} from "@/lib/data";
+const links=[[siInstagram,"Instagram",site.instagram],[siWhatsapp,"WhatsApp",site.whatsapp],[siGmail,"Gmail",`mailto:${site.email}`],[siGoogle,"Find us on Google Maps",site.maps],[siFacebook,"Facebook",site.facebook]];
+export default function Socials(){return <div className="flex flex-wrap gap-3">{links.map(([icon,label,href])=><a key={label} href={href} aria-label={label} title={label} target="_blank" rel="noreferrer" className="flex h-12 w-12 items-center justify-center rounded-full border border-primary/60 text-primary transition hover:bg-primary hover:text-bg"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden><path d={icon.path}/></svg></a>)}</div>}
